@@ -1,0 +1,85 @@
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\MainWindow.baml
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\MainWindow.g.cs
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\App.g.cs
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.ServerGUI_MarkupCompile.cache
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.ServerGUI.g.resources
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.ServerGUI.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.ServerGUI.AssemblyInfoInputs.cache
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.ServerGUI.AssemblyInfo.cs
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.ServerGUI.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.ServerGUI.csproj.AssemblyReference.cache
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.GameServer.deps.json
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.GameServer.runtimeconfig.json
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Data\entry_accepted.bin
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Data\entry_area_data.bin
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Data\game_state_template.bin
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Data\post_entry_data.bin
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Data\server_hello.bin
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Data\world_tutorial.bin
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.GameServer.exe
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.DBServer.deps.json
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.DBServer.runtimeconfig.json
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.DBServer.exe
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.ServerGUI.exe
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.ServerGUI.deps.json
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.ServerGUI.runtimeconfig.json
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.ServerGUI.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.ServerGUI.pdb
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.Common.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.DBServer.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.GameServer.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.GameServer.pdb
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.DBServer.pdb
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.Common.pdb
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.891ED3CC.Up2Date
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.ServerGUI.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\refint\Warspear.ServerGUI.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.ServerGUI.pdb
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.ServerGUI.genruntimeconfig.cache
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\ref\Warspear.ServerGUI.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\MySqlConnector.dll
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.GameServer.deps.json
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.GameServer.runtimeconfig.json
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Data\entry_accepted.bin
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Data\entry_area_data.bin
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Data\game_state_template.bin
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Data\post_entry_data.bin
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Data\server_hello.bin
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Data\world_tutorial.bin
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.GameServer.exe
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.DBServer.deps.json
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.DBServer.runtimeconfig.json
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.DBServer.exe
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Data\NPCGener.txt
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.ServerGUI.exe
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.ServerGUI.deps.json
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.ServerGUI.runtimeconfig.json
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.ServerGUI.dll
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.ServerGUI.pdb
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\MySqlConnector.dll
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.Common.dll
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.DBServer.dll
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.GameServer.dll
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.GameServer.pdb
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.DBServer.pdb
+F:\WS\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Warspear.Common.pdb
+F:\WS\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.ServerGUI.csproj.AssemblyReference.cache
+F:\WS\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\MainWindow.baml
+F:\WS\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\MainWindow.g.cs
+F:\WS\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\App.g.cs
+F:\WS\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.ServerGUI_MarkupCompile.cache
+F:\WS\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.ServerGUI.g.resources
+F:\WS\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.ServerGUI.GeneratedMSBuildEditorConfig.editorconfig
+F:\WS\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.ServerGUI.AssemblyInfoInputs.cache
+F:\WS\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.ServerGUI.AssemblyInfo.cs
+F:\WS\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.ServerGUI.csproj.CoreCompileInputs.cache
+F:\WS\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.891ED3CC.Up2Date
+F:\WS\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.ServerGUI.dll
+F:\WS\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\refint\Warspear.ServerGUI.dll
+F:\WS\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.ServerGUI.pdb
+F:\WS\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.ServerGUI.genruntimeconfig.cache
+F:\WS\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\ref\Warspear.ServerGUI.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Data\NPCGener.txt
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Data\hero_names.txt

@@ -1,0 +1,36 @@
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.AssemblyInfoInputs.cache
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.AssemblyInfo.cs
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.csproj.AssemblyReference.cache
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Data\entry_accepted.bin
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Data\entry_area_data.bin
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Data\game_state_template.bin
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Data\post_entry_data.bin
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Data\server_hello.bin
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Data\world_tutorial.bin
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Warspear.GameServer.exe
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Warspear.GameServer.deps.json
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Warspear.GameServer.runtimeconfig.json
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Warspear.GameServer.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Warspear.GameServer.pdb
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Warspear.Common.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Warspear.Common.pdb
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.03C8F48B.Up2Date
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\refint\Warspear.GameServer.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.pdb
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.genruntimeconfig.cache
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\ref\Warspear.GameServer.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\MySqlConnector.dll
+F:\WS\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.csproj.AssemblyReference.cache
+F:\WS\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.GeneratedMSBuildEditorConfig.editorconfig
+F:\WS\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.AssemblyInfoInputs.cache
+F:\WS\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.AssemblyInfo.cs
+F:\WS\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.csproj.CoreCompileInputs.cache
+F:\WS\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.dll
+F:\WS\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\refint\Warspear.GameServer.dll
+F:\WS\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.pdb
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Data\NPCGener.txt
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Data\hero_names.txt

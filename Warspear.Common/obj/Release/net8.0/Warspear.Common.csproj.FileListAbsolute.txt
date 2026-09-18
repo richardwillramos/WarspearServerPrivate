@@ -1,0 +1,5 @@
+F:\WS\WarspearServer\Warspear.Common\obj\Release\net8.0\Warspear.Common.csproj.AssemblyReference.cache
+F:\WS\WarspearServer\Warspear.Common\obj\Release\net8.0\Warspear.Common.GeneratedMSBuildEditorConfig.editorconfig
+F:\WS\WarspearServer\Warspear.Common\obj\Release\net8.0\Warspear.Common.AssemblyInfoInputs.cache
+F:\WS\WarspearServer\Warspear.Common\obj\Release\net8.0\Warspear.Common.AssemblyInfo.cs
+F:\WS\WarspearServer\Warspear.Common\obj\Release\net8.0\Warspear.Common.csproj.CoreCompileInputs.cache

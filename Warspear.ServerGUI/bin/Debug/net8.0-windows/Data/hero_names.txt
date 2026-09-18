@@ -1,0 +1,5 @@
+# Custom hero names config
+# Format: netid_hex=name
+# Example: 006E39E6=Ligerinhu
+# Lines starting with # are comments, empty lines are ignored.
+# If a netid is not listed here, default name pattern Hero_{netid:04X} is used.

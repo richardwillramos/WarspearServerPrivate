@@ -1,0 +1,22 @@
+{
+  "server": {
+    "name": "Warspear Private Server",
+    "game_port": 15103,
+    "db_port": 15104,
+    "max_connections": 500
+  },
+  "game": {
+    "exp_rate": 1.0,
+    "drop_rate": 1.0,
+    "mob_respawn_seconds": 30,
+    "max_level": 34,
+    "safe_zone_x_min": 200,
+    "safe_zone_x_max": 400,
+    "safe_zone_y_min": 200,
+    "safe_zone_y_max": 400
+  },
+  "database": {
+    "type": "json",
+    "path": "data/accounts.json"
+  }
+}

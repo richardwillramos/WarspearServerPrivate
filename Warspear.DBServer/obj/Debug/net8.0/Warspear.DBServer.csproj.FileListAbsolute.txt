@@ -1,0 +1,28 @@
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\Warspear.DBServer.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\Warspear.DBServer.AssemblyInfoInputs.cache
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\Warspear.DBServer.AssemblyInfo.cs
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\Warspear.DBServer.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.DBServer\bin\Debug\net8.0\Warspear.DBServer.exe
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.DBServer\bin\Debug\net8.0\Warspear.DBServer.deps.json
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.DBServer\bin\Debug\net8.0\Warspear.DBServer.runtimeconfig.json
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.DBServer\bin\Debug\net8.0\Warspear.DBServer.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.DBServer\bin\Debug\net8.0\Warspear.DBServer.pdb
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.DBServer\bin\Debug\net8.0\Warspear.Common.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.DBServer\bin\Debug\net8.0\Warspear.Common.pdb
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\Warspear.DBServer.csproj.AssemblyReference.cache
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\Warspear.697AA524.Up2Date
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\Warspear.DBServer.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\refint\Warspear.DBServer.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\Warspear.DBServer.pdb
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\Warspear.DBServer.genruntimeconfig.cache
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\ref\Warspear.DBServer.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.DBServer\bin\Debug\net8.0\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.DBServer\bin\Debug\net8.0\MySqlConnector.dll
+F:\WS\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\Warspear.DBServer.csproj.AssemblyReference.cache
+F:\WS\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\Warspear.DBServer.GeneratedMSBuildEditorConfig.editorconfig
+F:\WS\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\Warspear.DBServer.AssemblyInfoInputs.cache
+F:\WS\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\Warspear.DBServer.AssemblyInfo.cs
+F:\WS\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\Warspear.DBServer.csproj.CoreCompileInputs.cache
+F:\WS\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\Warspear.DBServer.dll
+F:\WS\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\refint\Warspear.DBServer.dll
+F:\WS\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\Warspear.DBServer.pdb

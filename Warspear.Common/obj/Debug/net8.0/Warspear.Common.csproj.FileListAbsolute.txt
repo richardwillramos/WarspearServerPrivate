@@ -1,0 +1,20 @@
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.Common\obj\Debug\net8.0\Warspear.Common.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.Common\obj\Debug\net8.0\Warspear.Common.AssemblyInfoInputs.cache
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.Common\obj\Debug\net8.0\Warspear.Common.AssemblyInfo.cs
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.Common\obj\Debug\net8.0\Warspear.Common.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.Common\bin\Debug\net8.0\Warspear.Common.deps.json
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.Common\bin\Debug\net8.0\Warspear.Common.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.Common\bin\Debug\net8.0\Warspear.Common.pdb
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.Common\obj\Debug\net8.0\Warspear.Common.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.Common\obj\Debug\net8.0\refint\Warspear.Common.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.Common\obj\Debug\net8.0\Warspear.Common.pdb
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.Common\obj\Debug\net8.0\ref\Warspear.Common.dll
+C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.Common\obj\Debug\net8.0\Warspear.Common.csproj.AssemblyReference.cache
+F:\WS\WarspearServer\Warspear.Common\obj\Debug\net8.0\Warspear.Common.csproj.AssemblyReference.cache
+F:\WS\WarspearServer\Warspear.Common\obj\Debug\net8.0\Warspear.Common.GeneratedMSBuildEditorConfig.editorconfig
+F:\WS\WarspearServer\Warspear.Common\obj\Debug\net8.0\Warspear.Common.AssemblyInfoInputs.cache
+F:\WS\WarspearServer\Warspear.Common\obj\Debug\net8.0\Warspear.Common.AssemblyInfo.cs
+F:\WS\WarspearServer\Warspear.Common\obj\Debug\net8.0\Warspear.Common.csproj.CoreCompileInputs.cache
+F:\WS\WarspearServer\Warspear.Common\obj\Debug\net8.0\Warspear.Common.dll
+F:\WS\WarspearServer\Warspear.Common\obj\Debug\net8.0\refint\Warspear.Common.dll
+F:\WS\WarspearServer\Warspear.Common\obj\Debug\net8.0\Warspear.Common.pdb
