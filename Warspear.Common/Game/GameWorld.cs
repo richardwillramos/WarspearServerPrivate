@@ -1,82 +1,231 @@
-using Warspear.Common.Entities;
+using System.Buffers.Binary;
+using System.Collections.Concurrent;
+using Warspear.Common.Protocol;
 
 namespace Warspear.Common.Game;
 
-public class GameWorld
+/// <summary>
+/// Tipo de entidade no mundo.
+/// </summary>
+public enum EntityType
 {
-    public Dictionary<uint, Entity> Entities { get; } = new();
-    public Dictionary<uint, Player> Players { get; } = new();
-    public Dictionary<uint, Mob> Mobs { get; } = new();
-    public Dictionary<uint, NPC> Npcs { get; } = new();
-    private uint _nextMobNetId = 0x10000001;
-    private uint _nextNpcNetId = 0x20000001;
-    private readonly Random _rng = new();
+    Player,
+    NPC,
+    Mob,
+    StaticObject
+}
 
-    public GameWorld() { SpawnInitialEntities(); }
+/// <summary>
+/// Entidade base no mundo (port de wsserver/net/world.py::Entity).
+/// </summary>
+public sealed class Entity
+{
+    public uint NetId { get; }
+    public EntityType Type { get; }
+    public int X { get; set; }
+    public int Y { get; set; }
+    public int LastSentX { get; set; }
+    public int LastSentY { get; set; }
+    public int Area { get; set; }              // triplet (zona ativa)
+    public int SpawnX { get; set; }
+    public int SpawnY { get; set; }
+    public int TemplateId { get; set; }
+    public float Speed { get; set; }
+    public int Hp { get; set; }
+    public int MaxHp { get; set; }
+    public int AttackPower { get; set; }
+    public int Level { get; set; }
+    public bool Alive => Hp > 0;
 
-    private void SpawnInitialEntities()
+    // Mob AI
+    public string State { get; set; } = "idle";  // idle, chase, attack, return
+    public Entity? Target { get; set; }
+    public int AggroRadius { get; set; } = 150;
+    public int LeashRadius { get; set; } = 500;
+    public float AttackSpeed { get; set; } = 2.0f;
+    public DateTime LastAttackTime { get; set; }
+    public DateTime DeathTime { get; set; }
+    public int RespawnTime { get; set; } = 30;
+
+    public Entity(uint netId, EntityType type)
     {
-        var mobTemplates = new[]
-        {
-            new { Name = "Rat", Level = 1, Hp = 30, Attack = 3, Xp = 10, Count = 5 },
-            new { Name = "Skeleton", Level = 3, Hp = 60, Attack = 8, Xp = 25, Count = 4 },
-            new { Name = "Wild Wolf", Level = 2, Hp = 45, Attack = 6, Xp = 18, Count = 4 },
-            new { Name = "Goblin Scout", Level = 4, Hp = 80, Attack = 12, Xp = 35, Count = 3 },
-            new { Name = "Dark Sprite", Level = 5, Hp = 100, Attack = 15, Xp = 50, Count = 2 },
-        };
+        NetId = netId;
+        Type = type;
+    }
 
-        foreach (var t in mobTemplates)
+    public double DistanceTo(Entity other)
+    {
+        int dx = X - other.X;
+        int dy = Y - other.Y;
+        return Math.Sqrt(dx * dx + dy * dy);
+    }
+
+    public int TakeDamage(int dmg)
+    {
+        int actual = Math.Min(dmg, Hp);
+        Hp -= actual;
+        return actual;
+    }
+
+    public void Reset()
+    {
+        Hp = MaxHp;
+        State = "idle";
+        Target = null;
+        X = SpawnX;
+        Y = SpawnY;
+        Alive.GetHashCode(); // force evaluation
+    }
+}
+
+/// <summary>
+/// Gerenciador de escritores por netid (para broadcast).
+/// </summary>
+public sealed class WriterManager
+{
+    private readonly ConcurrentDictionary<uint, Func<byte[], ValueTask>> _writers = new();
+
+    public void Register(uint netId, Func<byte[], ValueTask> write)
+    {
+        _writers[netId] = write;
+    }
+
+    public void Unregister(uint netId)
+    {
+        _writers.TryRemove(netId, out _);
+    }
+
+    public async ValueTask BroadcastAsync(byte[] data, uint? except = null)
+    {
+        foreach (var kv in _writers)
         {
-            for (int i = 0; i < t.Count; i++)
-            {
-                var mob = new Mob(_nextMobNetId++, t.Name,
-                    (ushort)_rng.Next(800, 1200), (ushort)_rng.Next(800, 1200),
-                    t.Level, t.Hp, t.Attack, t.Xp);
-                Mobs[mob.NetId] = mob;
-                Entities[mob.NetId] = mob;
-            }
+            if (except.HasValue && kv.Key == except.Value) continue;
+            try { await kv.Value(data); } catch { }
         }
+    }
 
-        var npcDefs = new[] {
-            ("Guard", "dialog", "Welcome to the tutorial area!"),
-            ("Merchant", "shop", "Buy something!"),
-            ("Healer", "healer", "I can heal your wounds."),
-        };
-
-        for (int i = 0; i < npcDefs.Length; i++)
+    public async ValueTask SendToAsync(uint netId, byte[] data)
+    {
+        if (_writers.TryGetValue(netId, out var write))
         {
-            var (name, ntype, dlg) = npcDefs[i];
-            var npc = new NPC(_nextNpcNetId++, name, (ushort)(280 + i * 20), 280, ntype, dlg);
-            Npcs[npc.NetId] = npc;
-            Entities[npc.NetId] = npc;
+            try { await write(data); } catch { }
         }
     }
 
-    public Entity? GetEntity(uint netId) =>
-        Entities.TryGetValue(netId, out var e) ? e : null;
-
-    public List<Entity> GetNearbyEntities(ushort x, ushort y, int radius = 20)
+    public async ValueTask SendToAreaAsync(int area, byte[] data, uint? except = null)
     {
-        var center = new Entity(0, "", x, y, EntityType.Player);
-        return Entities.Values.Where(e => e.DistanceTo(center) <= radius).ToList();
+        // TODO: filtrar por area quando World tiver index por area
+        await BroadcastAsync(data, except);
+    }
+}
+
+/// <summary>
+/// Mundo do jogo (port de wsserver/net/world.py::World).
+/// </summary>
+public sealed class GameWorld
+{
+    public readonly ConcurrentDictionary<uint, Entity> Entities = new();
+    public readonly ConcurrentDictionary<uint, Entity> Players = new();
+    public readonly ConcurrentDictionary<uint, Entity> Mobs = new();
+    public readonly ConcurrentDictionary<uint, Entity> NPCs = new();
+    public readonly WriterManager Writers = new();
+
+    public bool HasBootstrap { get; set; }
+    public HashSet<int> OfficialAreas { get; } = new();
+    public HashSet<int> SafeAreas { get; } = new();
+
+    public Entity? GetEntity(uint netId)
+    {
+        Entities.TryGetValue(netId, out var e);
+        return e;
     }
 
-    public Mob? FindNearestEnemy(ushort px, ushort py)
+    public Entity AddPlayer(uint netId, uint eid, int x, int y)
     {
-        var center = new Entity(0, "", px, py, EntityType.Player);
-        return Mobs.Values.Where(m => m.Alive && m.DistanceTo(center) < 500)
-            .OrderBy(m => m.DistanceTo(center)).FirstOrDefault();
+        var ent = new Entity(eid, EntityType.Player) { NetId = netId, X = x, Y = y, LastSentX = x, LastSentY = y };
+        Entities[eid] = ent;
+        Players[eid] = ent;
+        return ent;
     }
 
-    public Mob? FindNearestEnemy(ushort px, ushort py, string name)
+    public Entity AddEntityFromBootstrap(uint netId, int x, int y, EntityType type,
+                                         int lastSentX = 0, int lastSentY = 0, int area = 0)
     {
-        var center = new Entity(0, "", px, py, EntityType.Player);
-        return Mobs.Values.Where(m => m.Alive && m.Name == name && m.DistanceTo(center) < 500)
-            .OrderBy(m => m.DistanceTo(center)).FirstOrDefault();
+        var ent = new Entity(netId, type)
+        {
+            X = x, Y = y,
+            LastSentX = lastSentX, LastSentY = lastSentY,
+            Area = area,
+            SpawnX = x, SpawnY = y
+        };
+        Entities[netId] = ent;
+        if (type == EntityType.Mob) Mobs[netId] = ent;
+        else if (type == EntityType.NPC) NPCs[netId] = ent;
+        return ent;
     }
 
-    public Mob? FindMobByNetId(uint netId)
+    public void RemovePlayer(uint netId)
     {
-        return Mobs.TryGetValue(netId, out var mob) ? mob : null;
+        if (Entities.TryRemove(netId, out var ent))
+        {
+            Players.TryRemove(netId, out _);
+            Mobs.TryRemove(netId, out _);
+            NPCs.TryRemove(netId, out _);
+            Writers.Unregister(netId);
+        }
+    }
+
+    // Aplica stats de mob template (port de _apply_mob_stats)
+    public void ApplyMobStats(Entity ent)
+    {
+        // Template stats basicos (HP/atk/def por tier)
+        // No Python: _TIER_DROP = {0:1, 1:2, 2:3, 3:4, 4:5}, _LEGACY_TIER = {1:0, 2:1, 3:2}
+        // Simplificado: tier por template conhecido
+        var knownTemplates = new HashSet<int> { 2334, 1416, 2333, 2336, 2521, 2522, 2358 };
+        if (!knownTemplates.Contains(ent.TemplateId)) return;
+
+        int tier = 0;
+        if (ent.TemplateId == 2334 || ent.TemplateId == 1416) tier = 0;      // rat/wolf
+        else if (ent.TemplateId == 2333 || ent.TemplateId == 2336) tier = 1; // skeleton/goblin
+        else if (ent.TemplateId == 2521 || ent.TemplateId == 2522) tier = 2; // sprite/bear
+        else if (ent.TemplateId == 2358) tier = 3;                           // orc/troll/golem
+
+        int hp = tier switch { 0 => 30, 1 => 100, 2 => 250, 3 => 600, _ => 100 };
+        int atk = tier switch { 0 => 3, 1 => 12, 2 => 25, 3 => 45, _ => 10 };
+
+        ent.MaxHp = hp;
+        ent.Hp = hp;
+        ent.AttackPower = atk;
+        ent.Level = tier + 1;
+        ent.AggroRadius = 150;
+        ent.LeashRadius = 500;
+        ent.AttackSpeed = 2.0f;
+        ent.RespawnTime = 30;
+    }
+
+    // Classificação de spawns (port de classify_spawns)
+    public static Dictionary<int, string> ClassifySpawns(List<byte[]> spawns)
+    {
+        var counts = new Dictionary<int, int>();
+        foreach (var s in spawns)
+        {
+            if (s.Length < 2) continue;
+            int tmpl = BinaryPrimitives.ReadUInt16LittleEndian(s);
+            counts[tmpl] = counts.GetValueOrDefault(tmpl) + 1;
+        }
+        var result = new Dictionary<int, string>();
+        foreach (var kv in counts)
+        {
+            // hp>0 e repetido = mob; hp=0 = static; unico = npc
+            // Simplificado: templates conhecidos = mob; count=1 = npc; else static
+            var knownMobs = new HashSet<int> { 2334, 1416, 2333, 2336, 2521, 2522, 2358 };
+            if (knownMobs.Contains(kv.Key))
+                result[kv.Key] = "mob";
+            else if (kv.Value == 1)
+                result[kv.Key] = "npc";
+            else
+                result[kv.Key] = "static";
+        }
+        return result;
     }
 }

@@ -12,6 +12,7 @@
     <Compile Remove="Core\GameConnection.cs" />
     <Compile Remove="Core\GameLoop.cs" />
     <Compile Remove="Core\NPCGenerator.cs" />
+    <Compile Remove="Core\HeroNames.cs" />
     <Compile Remove="Handlers\*.cs" />
     <Compile Remove="Data\*.txt" />
   </ItemGroup>

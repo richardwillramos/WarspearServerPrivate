@@ -1,6 +1,6 @@
 using Warspear.GameServer.Core;
 
-var server = new GameServer(15103);
+var server = new Warspear.GameServer.Core.GameServer(15103);
 server.OnLog += msg => Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] {msg}");
 await server.StartAsync();
 Console.WriteLine("GameServer running. Press Ctrl+C or close window to stop...");
