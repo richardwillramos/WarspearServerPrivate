@@ -27,7 +27,7 @@ public class DatabaseServer
         _listener = new TcpListener(IPAddress.Any, Port);
         _listener.Start();
         Log($"DBServer listening on port {Port}");
-        _ = Task.Run(AcceptLoop);
+        _ = AcceptLoop();
 
         try
         {

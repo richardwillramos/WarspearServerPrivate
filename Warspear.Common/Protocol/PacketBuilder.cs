@@ -126,7 +126,6 @@ public static class PacketBuilder
         subs.Add(BuildSub(0x8d, [0x41, .. BitConverter.GetBytes((float)mp)]));
         subs.Add(BuildSub(0x8d, [0x47, .. BitConverter.GetBytes((float)maxMp)]));
         subs.Add(BuildSub(0x8d, [0x39, .. BitConverter.GetBytes((float)defense)]));
-        subs.Add(BuildSub(0x8d, [0x01, .. BitConverter.GetBytes(maxHp > 0 ? (float)hp / maxHp : 0f)]));
         return BuildBundle(subs.ToArray());
     }
 

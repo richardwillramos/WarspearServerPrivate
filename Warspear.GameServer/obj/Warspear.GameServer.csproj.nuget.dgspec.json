@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Admin\\Documents\\Default Project\\WarspearServer\\Warspear.GameServer\\Warspear.GameServer.csproj": {}
+    "F:\\WS\\WarspearServer\\Warspear.GameServer\\Warspear.GameServer.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Admin\\Documents\\Default Project\\WarspearServer\\Warspear.Common\\Warspear.Common.csproj": {
+    "F:\\WS\\WarspearServer\\Warspear.Common\\Warspear.Common.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Admin\\Documents\\Default Project\\WarspearServer\\Warspear.Common\\Warspear.Common.csproj",
+        "projectUniqueName": "F:\\WS\\WarspearServer\\Warspear.Common\\Warspear.Common.csproj",
         "projectName": "Warspear.Common",
-        "projectPath": "C:\\Users\\Admin\\Documents\\Default Project\\WarspearServer\\Warspear.Common\\Warspear.Common.csproj",
-        "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Admin\\Documents\\Default Project\\WarspearServer\\Warspear.Common\\obj\\",
+        "projectPath": "F:\\WS\\WarspearServer\\Warspear.Common\\Warspear.Common.csproj",
+        "packagesPath": "C:\\Users\\Developer\\.nuget\\packages\\",
+        "outputPath": "F:\\WS\\WarspearServer\\Warspear.Common\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Developer\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -69,21 +69,21 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.400/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\Admin\\Documents\\Default Project\\WarspearServer\\Warspear.GameServer\\Warspear.GameServer.csproj": {
+    "F:\\WS\\WarspearServer\\Warspear.GameServer\\Warspear.GameServer.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Admin\\Documents\\Default Project\\WarspearServer\\Warspear.GameServer\\Warspear.GameServer.csproj",
+        "projectUniqueName": "F:\\WS\\WarspearServer\\Warspear.GameServer\\Warspear.GameServer.csproj",
         "projectName": "Warspear.GameServer",
-        "projectPath": "C:\\Users\\Admin\\Documents\\Default Project\\WarspearServer\\Warspear.GameServer\\Warspear.GameServer.csproj",
-        "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Admin\\Documents\\Default Project\\WarspearServer\\Warspear.GameServer\\obj\\",
+        "projectPath": "F:\\WS\\WarspearServer\\Warspear.GameServer\\Warspear.GameServer.csproj",
+        "packagesPath": "C:\\Users\\Developer\\.nuget\\packages\\",
+        "outputPath": "F:\\WS\\WarspearServer\\Warspear.GameServer\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Developer\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -98,8 +98,8 @@
             "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\Admin\\Documents\\Default Project\\WarspearServer\\Warspear.Common\\Warspear.Common.csproj": {
-                "projectPath": "C:\\Users\\Admin\\Documents\\Default Project\\WarspearServer\\Warspear.Common\\Warspear.Common.csproj"
+              "F:\\WS\\WarspearServer\\Warspear.Common\\Warspear.Common.csproj": {
+                "projectPath": "F:\\WS\\WarspearServer\\Warspear.Common\\Warspear.Common.csproj"
               }
             }
           }
@@ -136,7 +136,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.400/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

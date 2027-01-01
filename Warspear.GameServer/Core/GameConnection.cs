@@ -79,8 +79,7 @@ public class GameConnection
         PlayerNetId = BitConverter.ToUInt32(ident, 2);
         bool isCreation = ident[0] == Opcodes.IdentCreate;
 
-        string heroName = HeroNames.GetName(PlayerNetId);
-        Player = new Player(PlayerNetId, heroName);
+        Player = new Player(PlayerNetId, $"Hero_{PlayerNetId & 0xFFFF:X4}");
         _world.Players[PlayerNetId] = Player;
 
         LogDebug($"[{(isCreation ? "CREATE" : "LOGIN")}] netid=0x{PlayerNetId:X8}");
@@ -272,9 +271,8 @@ public class GameConnection
             var subStatus = PacketBuilder.BuildSub(0x55, [0x00]);
             var subPosB = PacketBuilder.BuildSub(0x5c, [.. BitConverter.GetBytes(-18), .. BitConverter.GetBytes(Player.NetId), 0x01, 0x00]);
             var subEffect = PacketBuilder.BuildSub(0x0c, [0x00]);
-            var subEntity = PacketBuilder.BuildSub(0x14, [0x04]);
             var subState = PacketBuilder.BuildSub(0x13, [0x01, seq, 0x00, 0x01, 0x0f, 0x00, .. BitConverter.GetBytes((ushort)(Player.GetDamageMult() * 10))]);
-            await SendAsync(PacketBuilder.BuildBundle(subSkill, subStatus, subPosB, subEffect, subEntity, subState));
+            await SendAsync(PacketBuilder.BuildBundle(subSkill, subStatus, subPosB, subEffect, subState));
             await SendAsync(PacketBuilder.BuildSkillAckShort(seq));
             await SendAsync(PacketBuilder.BuildStatBundle(Player.Attack, Player.Hp, Player.MaxHp, Player.Mp, Player.MaxMp, Player.Defense));
             BroadcastToNearby(PacketBuilder.BuildEntityUpdate(Player.NetId, Player.X, Player.Y));
@@ -306,13 +304,9 @@ public class GameConnection
                 int damage = baseDmg + Random.Shared.Next(-2, 3);
                 int actual = target.TakeDamage(damage);
 
-                var dmgMsg = PacketBuilder.BuildDamage(Player.NetId, target.NetId, (ushort)actual);
-                var hpMsg = PacketBuilder.BuildHpUpdate(target.NetId, target.Hp, target.MaxHp);
-                await SendAsync(dmgMsg);
-                await SendAsync(hpMsg);
-                await SendAsync(PacketBuilder.BuildEntityUpdate(target.NetId, target.X, target.Y));
-                BroadcastToNearby(dmgMsg);
-                BroadcastToNearby(hpMsg);
+                await SendAsync(PacketBuilder.BuildDamage(Player.NetId, target.NetId, (ushort)actual));
+                await SendAsync(PacketBuilder.BuildHpUpdate(target.NetId, target.Hp, target.MaxHp));
+                BroadcastToNearby(PacketBuilder.BuildDamage(Player.NetId, target.NetId, (ushort)actual));
 
                 Log($"  COMBAT: {Player.Name} → {target.Name} {actual} dmg (skill x{skillMult})");
 
@@ -447,9 +441,8 @@ public class GameConnection
         var subStatus = PacketBuilder.BuildSub(0x55, [0x00]);
         var subPosB = PacketBuilder.BuildSub(0x5c, [.. BitConverter.GetBytes(-18), .. BitConverter.GetBytes(Player.NetId), 0x01, 0x00]);
         var subEffect = PacketBuilder.BuildSub(0x0c, [0x00]);
-        var subEntity = PacketBuilder.BuildSub(0x14, [0x04]);
         var subState = PacketBuilder.BuildSub(0x13, [0x01, seq, 0x00, 0x01, 0x0f, 0x00, .. BitConverter.GetBytes((ushort)(skill.DamageMult * 10))]);
-        await SendAsync(PacketBuilder.BuildBundle(subSkill, subStatus, subPosB, subEffect, subEntity, subState));
+        await SendAsync(PacketBuilder.BuildBundle(subSkill, subStatus, subPosB, subEffect, subState));
         await SendAsync(PacketBuilder.BuildSkillAckShort(seq));
         await SendAsync(PacketBuilder.BuildStatBundle(Player.Attack, Player.Hp, Player.MaxHp, Player.Mp, Player.MaxMp, Player.Defense));
         BroadcastToNearby(PacketBuilder.BuildEntityUpdate(Player.NetId, Player.X, Player.Y));
@@ -464,7 +457,7 @@ public class GameConnection
         {
             if (p.NetId != Player.NetId && p.Client != null && p.Client.Connected)
             {
-                try { p.Client.GetStream().BeginWrite(msg, 0, msg.Length, null, null); } catch { }
+                try { p.Client.GetStream().Write(msg); } catch { }
             }
         }
     }
@@ -479,77 +472,14 @@ public class GameConnection
     }
 
     private async Task<byte[]> ReadExactAsync(int n) => await Task.Run(() => PacketBuilder.ReadExact(_stream, n));
-    private async Task SendAsync(byte[] data) => await _stream.WriteAsync(data).ConfigureAwait(false);
+    private async Task SendAsync(byte[] data) => await _stream.WriteAsync(data);
     private void Log(string msg) => _server.Log(msg);
     private void LogDebug(string msg) => _server.Log(msg);
     private byte[] LoadServerHello() => _serverHello;
     private byte[] LoadGameState(uint netId, string name)
     {
         var path = Path.Combine(AppContext.BaseDirectory, "Data", "game_state_template.bin");
-        if (!File.Exists(path)) return new byte[0];
-
-        var gs = File.ReadAllBytes(path);
-
-        // Patch netid (4 bytes LE) at all locations
-        var netidBytes = BitConverter.GetBytes(netId);
-        foreach (int offset in GameStateOffsets.NetIdOffsets)
-        {
-            if (offset + 4 <= gs.Length)
-                Buffer.BlockCopy(netidBytes, 0, gs, offset, 4);
-        }
-
-        // Patch character name (length-prefixed ASCII) at name offset
-        byte[] nameBytes = Encoding.ASCII.GetBytes(name);
-        if (nameBytes.Length > GameStateOffsets.NameMaxLength)
-            nameBytes = nameBytes[..GameStateOffsets.NameMaxLength];
-
-        int nameLenOffset = GameStateOffsets.NameLengthOffset;
-        int nameOffset = GameStateOffsets.NameOffset;
-        if (nameOffset + nameBytes.Length <= gs.Length)
-        {
-            gs[nameLenOffset] = (byte)nameBytes.Length;
-            Buffer.BlockCopy(nameBytes, 0, gs, nameOffset, nameBytes.Length);
-        }
-
-        // Patch Player id in XML if present
-        byte[] idTag = Encoding.ASCII.GetBytes("id=\"");
-        int xmlIdStart = -1;
-        for (int i = GameStateOffsets.XmlPlayerIdOffset; i < gs.Length - idTag.Length; i++)
-        {
-            bool match = true;
-            for (int j = 0; j < idTag.Length; j++)
-            {
-                if (gs[i + j] != idTag[j]) { match = false; break; }
-            }
-            if (match) { xmlIdStart = i; break; }
-        }
-        if (xmlIdStart >= 0)
-        {
-            xmlIdStart += 4;
-            int xmlIdEnd = (byte)'"';
-            int searchEnd = Math.Min(xmlIdStart + 32, gs.Length);
-            for (int i = xmlIdStart; i < searchEnd; i++)
-            {
-                if (gs[i] == (byte)'"')
-                { xmlIdEnd = i; break; }
-            }
-            byte[] pidStr = Encoding.ASCII.GetBytes(netId.ToString());
-            int copyLen = Math.Min(pidStr.Length, xmlIdEnd - xmlIdStart);
-            Buffer.BlockCopy(pidStr, 0, gs, xmlIdStart, copyLen);
-            for (int i = xmlIdStart + copyLen; i < xmlIdEnd; i++)
-                gs[i] = 0x20;
-        }
-
-        return gs;
-    }
-
-    private static class GameStateOffsets
-    {
-        public static readonly int[] NetIdOffsets = [0x01F3, 0x26FC, 0x5035, 0x6293];
-        public const int NameLengthOffset = 0x01E5;
-        public const int NameOffset = 0x01E6;
-        public const int NameMaxLength = 32;
-        public const int XmlPlayerIdOffset = 0x5C3C;
+        return File.Exists(path) ? File.ReadAllBytes(path) : new byte[0];
     }
     private byte[] LoadWorldData()
     {

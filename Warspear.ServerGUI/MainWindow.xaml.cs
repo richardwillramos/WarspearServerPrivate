@@ -30,11 +30,11 @@ public partial class MainWindow : Window
             AllocConsole();
 
             _dbServer = new DatabaseServer(8050);
-            _dbServer.OnLog += msg => Dispatcher.BeginInvoke(() => AppendLog(msg));
+            _dbServer.OnLog += msg => Dispatcher.Invoke(() => AppendLog(msg));
             await _dbServer.StartAsync();
 
             _gameServer = new Warspear.GameServer.Core.GameServer(15103);
-            _gameServer.OnLog += msg => Dispatcher.BeginInvoke(() => AppendLog(msg));
+            _gameServer.OnLog += msg => Dispatcher.Invoke(() => AppendLog(msg));
             await _gameServer.StartAsync();
 
             _startTime = DateTime.Now;

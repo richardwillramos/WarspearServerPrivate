@@ -108,15 +108,12 @@ public class GameServer
             Log("level_xp_table.txt not found, using default XP curve");
         }
 
-        HeroNames.Load(AppContext.BaseDirectory + "/Data");
-        Log("Hero names config loaded");
-
         LoadMobsFromNPCGener();
 
         _listener.Start();
         Log($"GameServer started on port {Port}");
-        _ = Task.Run(AcceptLoop);
-        _ = Task.Run(AiTickLoop);
+        _ = AcceptLoop();
+        _ = AiTickLoop();
     }
 
     private void LoadMobsFromNPCGener()

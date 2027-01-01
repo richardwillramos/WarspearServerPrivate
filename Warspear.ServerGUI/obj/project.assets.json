@@ -198,19 +198,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Admin\\.nuget\\packages\\": {}
+    "C:\\Users\\Developer\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Admin\\Documents\\Default Project\\WarspearServer\\Warspear.ServerGUI\\Warspear.ServerGUI.csproj",
+      "projectUniqueName": "F:\\WS\\WarspearServer\\Warspear.ServerGUI\\Warspear.ServerGUI.csproj",
       "projectName": "Warspear.ServerGUI",
-      "projectPath": "C:\\Users\\Admin\\Documents\\Default Project\\WarspearServer\\Warspear.ServerGUI\\Warspear.ServerGUI.csproj",
-      "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Admin\\Documents\\Default Project\\WarspearServer\\Warspear.ServerGUI\\obj\\",
+      "projectPath": "F:\\WS\\WarspearServer\\Warspear.ServerGUI\\Warspear.ServerGUI.csproj",
+      "packagesPath": "C:\\Users\\Developer\\.nuget\\packages\\",
+      "outputPath": "F:\\WS\\WarspearServer\\Warspear.ServerGUI\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Developer\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -225,11 +225,11 @@
           "framework": "net8.0-windows7.0",
           "targetAlias": "net8.0-windows",
           "projectReferences": {
-            "C:\\Users\\Admin\\Documents\\Default Project\\WarspearServer\\Warspear.DBServer\\Warspear.DBServer.csproj": {
-              "projectPath": "C:\\Users\\Admin\\Documents\\Default Project\\WarspearServer\\Warspear.DBServer\\Warspear.DBServer.csproj"
+            "F:\\WS\\WarspearServer\\Warspear.DBServer\\Warspear.DBServer.csproj": {
+              "projectPath": "F:\\WS\\WarspearServer\\Warspear.DBServer\\Warspear.DBServer.csproj"
             },
-            "C:\\Users\\Admin\\Documents\\Default Project\\WarspearServer\\Warspear.GameServer\\Warspear.GameServer.csproj": {
-              "projectPath": "C:\\Users\\Admin\\Documents\\Default Project\\WarspearServer\\Warspear.GameServer\\Warspear.GameServer.csproj"
+            "F:\\WS\\WarspearServer\\Warspear.GameServer\\Warspear.GameServer.csproj": {
+              "projectPath": "F:\\WS\\WarspearServer\\Warspear.GameServer\\Warspear.GameServer.csproj"
             }
           }
         }
@@ -269,7 +269,7 @@
             "privateAssets": "none"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.400/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

@@ -1,0 +1,114 @@
+// Warspear Online - NPC Generator
+// Formato: # [index] seguido de propriedades
+// Area: minX maxX minY maxY (posicoes de spawn)
+// Comentarios com //
+
+#	[0]
+	Name:		Rat
+	Level:		1
+	Hp:			30
+	Attack:		3
+	XpReward:	8
+	RespawnTime:	20
+	Count:		5
+	Area:		200 400 200 400
+	MapId:		0
+
+#	[1]
+	Name:		Wild Wolf
+	Level:		3
+	Hp:			60
+	Attack:		7
+	XpReward:	18
+	RespawnTime:	25
+	Count:		4
+	Area:		200 400 200 400
+	MapId:		0
+
+#	[2]
+	Name:		Skeleton
+	Level:		5
+	Hp:			100
+	Attack:		12
+	XpReward:	30
+	RespawnTime:	30
+	Count:		4
+	Area:		250 450 250 450
+	MapId:		0
+
+#	[3]
+	Name:		Goblin Scout
+	Level:		8
+	HP:			160
+	Attack:		18
+	XpReward:	50
+	RespawnTime:	35
+	Count:		3
+	Area:		300 500 300 500
+	MapId:		0
+
+#	[4]
+	Name:		Dark Sprite
+	Level:		12
+	Hp:			250
+	Attack:		25
+	XpReward:	80
+	RespawnTime:	40
+	Count:		3
+	Area:		400 600 400 600
+	MapId:		0
+
+#	[5]
+	Name:		Forest Bear
+	Level:		15
+	Hp:			400
+	Attack:		32
+	XpReward:	120
+	RespawnTime:	45
+	Count:		3
+	Area:		500 700 500 700
+	MapId:		0
+
+#	[6]
+	Name:		Orc Warrior
+	Level:		20
+	Hp:			600
+	Attack:		45
+	XpReward:	200
+	RespawnTime:	50
+	Count:		3
+	Area:		600 800 600 800
+	MapId:		0
+
+#	[7]
+	Name:		Troll Shaman
+	Level:		25
+	Hp:			900
+	Attack:		55
+	XpReward:	320
+	RespawnTime:	55
+	Count:		2
+	Area:		700 900 700 900
+	MapId:		0
+
+#	[8]
+	Name:		Stone Golem
+	Level:		35
+	Hp:			1500
+	Attack:		80
+	XpReward:	600
+	RespawnTime:	60
+	Count:		2
+	Area:		800 1000 800 1000
+	MapId:		0
+
+#	[9]
+	Name:		Dragon Wyrmling
+	Level:		50
+	Hp:			3000
+	Attack:		120
+	XpReward:	1500
+	RespawnTime:	90
+	Count:		1
+	Area:		900 1100 900 1100
+	MapId:		0

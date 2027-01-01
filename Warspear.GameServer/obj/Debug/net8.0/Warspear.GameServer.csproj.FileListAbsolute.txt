@@ -33,4 +33,23 @@ F:\WS\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.dl
 F:\WS\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\refint\Warspear.GameServer.dll
 F:\WS\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.pdb
 C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Data\NPCGener.txt
-C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Data\hero_names.txt
+F:\WS\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Data\entry_accepted.bin
+F:\WS\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Data\entry_area_data.bin
+F:\WS\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Data\game_state_template.bin
+F:\WS\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Data\NPCGener.txt
+F:\WS\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Data\post_entry_data.bin
+F:\WS\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Data\server_hello.bin
+F:\WS\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Data\world_tutorial.bin
+F:\WS\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Warspear.GameServer.exe
+F:\WS\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Warspear.GameServer.deps.json
+F:\WS\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Warspear.GameServer.runtimeconfig.json
+F:\WS\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Warspear.GameServer.dll
+F:\WS\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Warspear.GameServer.pdb
+F:\WS\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Microsoft.Extensions.Logging.Abstractions.dll
+F:\WS\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\MySqlConnector.dll
+F:\WS\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Warspear.Common.dll
+F:\WS\WarspearServer\Warspear.GameServer\bin\Debug\net8.0\Warspear.Common.pdb
+F:\WS\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.sourcelink.json
+F:\WS\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.03C8F48B.Up2Date
+F:\WS\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.genruntimeconfig.cache
+F:\WS\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\ref\Warspear.GameServer.dll

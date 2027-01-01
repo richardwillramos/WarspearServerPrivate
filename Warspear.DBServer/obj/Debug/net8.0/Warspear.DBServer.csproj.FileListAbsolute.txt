@@ -26,3 +26,16 @@ F:\WS\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\Warspear.DBServer.csproj
 F:\WS\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\Warspear.DBServer.dll
 F:\WS\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\refint\Warspear.DBServer.dll
 F:\WS\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\Warspear.DBServer.pdb
+F:\WS\WarspearServer\Warspear.DBServer\bin\Debug\net8.0\Warspear.DBServer.exe
+F:\WS\WarspearServer\Warspear.DBServer\bin\Debug\net8.0\Warspear.DBServer.deps.json
+F:\WS\WarspearServer\Warspear.DBServer\bin\Debug\net8.0\Warspear.DBServer.runtimeconfig.json
+F:\WS\WarspearServer\Warspear.DBServer\bin\Debug\net8.0\Warspear.DBServer.dll
+F:\WS\WarspearServer\Warspear.DBServer\bin\Debug\net8.0\Warspear.DBServer.pdb
+F:\WS\WarspearServer\Warspear.DBServer\bin\Debug\net8.0\Microsoft.Extensions.Logging.Abstractions.dll
+F:\WS\WarspearServer\Warspear.DBServer\bin\Debug\net8.0\MySqlConnector.dll
+F:\WS\WarspearServer\Warspear.DBServer\bin\Debug\net8.0\Warspear.Common.dll
+F:\WS\WarspearServer\Warspear.DBServer\bin\Debug\net8.0\Warspear.Common.pdb
+F:\WS\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\Warspear.DBServer.sourcelink.json
+F:\WS\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\Warspear.697AA524.Up2Date
+F:\WS\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\Warspear.DBServer.genruntimeconfig.cache
+F:\WS\WarspearServer\Warspear.DBServer\obj\Debug\net8.0\ref\Warspear.DBServer.dll

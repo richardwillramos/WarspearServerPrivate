@@ -82,4 +82,4 @@ F:\WS\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.Server
 F:\WS\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.ServerGUI.genruntimeconfig.cache
 F:\WS\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\ref\Warspear.ServerGUI.dll
 C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Data\NPCGener.txt
-C:\Users\Admin\Documents\Default Project\WarspearServer\Warspear.ServerGUI\bin\Debug\net8.0-windows\Data\hero_names.txt
+F:\WS\WarspearServer\Warspear.ServerGUI\obj\Debug\net8.0-windows\Warspear.ServerGUI.sourcelink.json
