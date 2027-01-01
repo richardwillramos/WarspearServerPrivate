@@ -20,7 +20,7 @@ public enum EntityType
 /// </summary>
 public sealed class Entity
 {
-    public uint NetId { get; }
+    public uint NetId { get; set; }
     public EntityType Type { get; }
     public int X { get; set; }
     public int Y { get; set; }

@@ -60,6 +60,7 @@ public sealed class ConnectionContext
     public byte[]? CreatedRecord { get; set; }
     public uint CreatedNetId { get; set; }
     public bool HasSentBootstrap { get; set; }
+    public object? Server { get; set; }
 
     public string Peer => RemoteEndPoint.ToString() ?? "unknown";
 }

@@ -1,0 +1,68 @@
+# localhost
+127.0.0.1 localhost
+
+# Warspear Local
+# 127.0.0.1 ru-p1.warspear.online
+# 127.0.0.1 config.warspear.online
+# 127.0.0.1 45.134.141.66
+::1 ru-p1.warspear.online
+::1 config.warspear.online
+::1 45.134.141.66
+
+# === Warspear Local (master) ===
+# 127.0.0.3 master.warspear.online
+# === Fim ===
+
+# === Warspear Local (master-prot) ===
+# 127.0.0.3 master-prot.warspear.online
+# === Fim ===
+
+# === Warspear Local (all) ===
+# 127.0.0.3 master.warspear.ru
+# 127.0.0.3 master-prot.warspear.ru
+# 127.0.0.1 config.warspear.ru
+::1 config.warspear.ru
+# 127.0.0.1 ru-p1.warspear.ru
+::1 ru-p1.warspear.ru
+# === Fim ===
+
+# === Warspear Local (online-ru) ===
+# 127.0.0.3 master.warspear-online.ru
+# 127.0.0.3 master-prot.warspear-online.ru
+# 127.0.0.1 config.warspear-online.ru
+::1 config.warspear-online.ru
+# 127.0.0.1 ru-p1.warspear-online.ru
+::1 ru-p1.warspear-online.ru
+# === Fim ===
+
+# === Warspear Local (no-hyphen) ===
+# 127.0.0.3 master.warspearonline.ru
+# 127.0.0.3 master-prot.warspearonline.ru
+# 127.0.0.1 config.warspearonline.ru
+::1 config.warspearonline.ru
+# 127.0.0.1 ru-p1.warspearonline.ru
+::1 ru-p1.warspearonline.ru
+# === Fim ===
+
+# === Warspear Local (novo: ru-master / master-ru1) ===
+# 127.0.0.3 ru-master.warspear.ru
+# 127.0.0.3 ru-master.warspear.online
+# 127.0.0.3 master-ru1.warspear.online
+# 127.0.0.3 master-ru1.warspear.ru
+# 127.0.0.3 master-ru2.warspear.online
+# 127.0.0.3 master-ru2.warspear.ru
+# 127.0.0.3 ru-master.warspear-online.ru
+# 127.0.0.3 master-ru1.warspear-online.ru
+# 127.0.0.3 ru-master.warspearonline.ru
+# 127.0.0.3 master-ru1.warspearonline.ru
+# === Fim ===
+127.0.0.1 master.warspear.online
+127.0.0.1 master-prot.warspear.online
+127.0.0.1 config.warspear.online
+127.0.0.1 ru-p1.warspear.online
+
+# === Warspear Local (tourmaline game) ===
+79.127.137.247 tourmaline.warspear.online
+79.127.137.247 tourmaline.warspear-online.ru
+79.127.137.247 tourmaline.warspearonline.ru
+79.127.137.247 tourmaline.warspear.ru

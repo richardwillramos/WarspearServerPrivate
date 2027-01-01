@@ -3,6 +3,7 @@ using Warspear.Common.Protocol;
 using Warspear.Common.Game;
 using Warspear.Common.Net;
 using Warspear.Common.Database;
+using GS = Warspear.GameServer.Core.GameServer;
 
 namespace Warspear.GameServer.Handlers;
 
@@ -11,6 +12,8 @@ namespace Warspear.GameServer.Handlers;
 /// </summary>
 public static class WorldHandlers
 {
+    private static GS GetServer(ConnectionContext ctx) => (GS)ctx.Server!;
+
     // ------------------------------------------------------------------
     // C->S id=7 : TransitionRequest (mudança de área)
     // Payload: [u8 x][u8 y][u24 triplet BE]
@@ -23,7 +26,8 @@ public static class WorldHandlers
         int y = payload[1];
         int triplet = (payload[2] << 16) | (payload[3] << 8) | payload[4];
 
-        var world = ctx.Server.World;
+        var server = GetServer(ctx);
+        var world = server.World;
         var ent = world.GetEntity(ctx.Identity);
         if (ent == null) return;
 
@@ -50,7 +54,7 @@ public static class WorldHandlers
 
         await world.Writers.BroadcastAsync(frame7, ctx.Identity);
 
-        ctx.Server.Log($"Transition: {ctx.Peer} -> area=0x{triplet:X6} ({x},{y})");
+        GetServer(ctx).Log($"Transition: {ctx.Peer} -> area=0x{triplet:X6} ({x},{y})");
     }
 
     // ------------------------------------------------------------------
@@ -63,7 +67,7 @@ public static class WorldHandlers
         int x = payload[0];
         int y = payload[1];
 
-        var world = ctx.Server.World;
+        var world = GetServer(ctx).World;
         var ent = world.GetEntity(ctx.Identity);
         if (ent == null) return;
 
@@ -90,22 +94,37 @@ public static class WorldHandlers
 
         await world.Writers.SendToAreaAsync(ent.Area, frame19, ctx.Identity);
 
-        ctx.Server.Log($"Walk: {ctx.Peer} -> ({x},{y}) area=0x{ent.Area:X6}");
+        GetServer(ctx).Log($"Walk: {ctx.Peer} -> ({x},{y}) area=0x{ent.Area:X6}");
     }
 
     // ------------------------------------------------------------------
     // C->S id=54 : EnterMapAck (cliente confirma entrada no mapa)
+    // Resposta oficial: S->C id=55 [u32 netid LE][f32 1.0]
     // ------------------------------------------------------------------
     public static async ValueTask EnterMapAckAsync(ConnectionContext ctx, byte[] payload)
     {
-        var world = ctx.Server.World;
+        var server = GetServer(ctx);
+        var world = server.World;
         var ent = world.GetEntity(ctx.Identity);
         if (ent == null) return;
 
-        // Spawnar entidades visíveis (id=26) para o jogador que acabou de entrar
-        await SendVisibleEntitiesAsync(ctx, world, ent);
+        // Resposta oficial id=55: [u32 netid][f32 1.0]
+        var id55 = new byte[8];
+        BinaryPrimitives.WriteUInt32LittleEndian(id55.AsSpan(0), ctx.Identity);
+        BinaryPrimitives.WriteSingleLittleEndian(id55.AsSpan(4), 1.0f);
+        await server.SendAsync(ctx, Wire.Frame(55, id55));
 
-        ctx.Server.Log($"EnterMapAck: {ctx.Peer} netid={ctx.Identity}");
+        // Envia id=19 para a própria posição do player (oficial faz isso)
+        var pos19 = new byte[9];
+        pos19[0] = (byte)ent.X;
+        pos19[1] = (byte)ent.Y;
+        BinaryPrimitives.WriteUInt32LittleEndian(pos19.AsSpan(2), ent.NetId);
+        pos19[6] = (byte)ent.LastSentX;
+        pos19[7] = (byte)ent.LastSentY;
+        pos19[8] = 0; // direction/state
+        await server.SendAsync(ctx, Wire.Frame(19, pos19));
+
+        server.Log($"EnterMapAck: {ctx.Peer} netid={ctx.Identity} -> id=55 + id=19 sent");
     }
 
     private static async ValueTask SendVisibleEntitiesAsync(ConnectionContext ctx, GameWorld world, Entity player)
@@ -151,7 +170,7 @@ public static class WorldHandlers
         byte type = payload[8];
         // triplet em 9..11 ignorado por enquanto
 
-        var world = ctx.Server.World;
+        var world = GetServer(ctx).World;
         var caster = world.GetEntity(ctx.Identity);
         var target = world.GetEntity(targetId);
 
@@ -183,7 +202,7 @@ public static class WorldHandlers
             await HandleMobDeathAsync(ctx, world, caster, target);
         }
 
-        ctx.Server.Log($"Combat: {ctx.Peer} skill={skill} target={targetId} dmg={actual} hp={target.Hp}/{target.MaxHp}");
+        GetServer(ctx).Log($"Combat: {ctx.Peer} skill={skill} target={targetId} dmg={actual} hp={target.Hp}/{target.MaxHp}");
     }
 
     private static async ValueTask HandleMobDeathAsync(ConnectionContext ctx, GameWorld world, Entity killer, Entity mob)
@@ -236,7 +255,7 @@ public static class WorldHandlers
     // ------------------------------------------------------------------
     public static async ValueTask TimeRequestAsync(ConnectionContext ctx, byte[] payload)
     {
-        await ctx.Server.SendAsync(ctx, Keepalive.TimeReply());
+        await GetServer(ctx).SendAsync(ctx, Keepalive.TimeReply());
     }
 
     // ------------------------------------------------------------------
@@ -245,5 +264,36 @@ public static class WorldHandlers
     public static async ValueTask ClientTickAsync(ConnectionContext ctx, byte[] payload)
     {
         // Apenas log debug se necessário
+    }
+
+    // ------------------------------------------------------------------
+    // C->S id=35 : Talent/Skill related (stub - log only)
+    // ------------------------------------------------------------------
+    public static async ValueTask TalentRequestAsync(ConnectionContext ctx, byte[] payload)
+    {
+        GetServer(ctx).Log($"Talent/Skill id=35: {ctx.Peer} size={payload.Length} payload={ByteArrayToHex(payload)}");
+    }
+
+    // ------------------------------------------------------------------
+    // C->S id=36 : Unknown (stub - log only)
+    // ------------------------------------------------------------------
+    public static async ValueTask Unknown36Async(ConnectionContext ctx, byte[] payload)
+    {
+        GetServer(ctx).Log($"Unknown id=36: {ctx.Peer} size={payload.Length} payload={ByteArrayToHex(payload)}");
+    }
+
+    // ------------------------------------------------------------------
+    // C->S id=5 : Time sync request (client sends time, server replies id=4)
+    // ------------------------------------------------------------------
+    public static async ValueTask TimeSyncAsync(ConnectionContext ctx, byte[] payload)
+    {
+        GetServer(ctx).Log($"TimeSync id=5: {ctx.Peer} size={payload.Length}");
+        await GetServer(ctx).SendAsync(ctx, Keepalive.TimeReply());
+    }
+
+    private static string ByteArrayToHex(byte[] data, int maxLen = 32)
+    {
+        int len = Math.Min(data.Length, maxLen);
+        return Convert.ToHexString(data, 0, len).ToLower();
     }
 }
