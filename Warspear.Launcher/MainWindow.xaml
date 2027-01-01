@@ -1,0 +1,87 @@
+<Window x:Class="Warspear.Launcher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Warspear Launcher" Height="480" Width="420"
+        Background="{StaticResource BgDark}" Foreground="{StaticResource TextLight}"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Logo/Title -->
+        <Border Grid.Row="0" Margin="0,0,0,24">
+            <StackPanel>
+                <TextBlock Text="⚔ WARSPEAR ONLINE" FontFamily="Philosopher, Arial" FontSize="28" FontWeight="Bold" Foreground="{StaticResource TextGold}" HorizontalAlignment="Center"/>
+                <TextBlock Text="Private Server Launcher" FontSize="14" Foreground="{StaticResource TextDim}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Server Status -->
+        <Border Grid.Row="1" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderGold}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,16">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Ellipse x:Name="StatusDot" Width="10" Height="10" Fill="{StaticResource TextDim}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBlock x:Name="StatusText" Text="Verificando servidores..." FontSize="13" Foreground="{StaticResource TextDim}" VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Login Form -->
+        <Border Grid.Row="2" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderGold}" BorderThickness="1" CornerRadius="6" Padding="20" Margin="0,0,0,16">
+            <StackPanel>
+                <TextBlock Text="LOGIN" FontSize="16" FontWeight="Bold" Foreground="{StaticResource TextGold}" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+
+                <StackPanel Margin="0,0,0,12">
+                    <TextBlock Text="E-mail" FontSize="13" Foreground="{StaticResource TextLight}" Margin="0,0,0,4"/>
+                    <TextBox x:Name="EmailBox" Padding="10,8" Background="{StaticResource InputBg}" BorderBrush="{StaticResource InputBorder}" BorderThickness="1" FontSize="14" CaretBrush="{StaticResource TextGold}"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,0,16">
+                    <TextBlock Text="Senha" FontSize="13" Foreground="{StaticResource TextLight}" Margin="0,0,0,4"/>
+                    <PasswordBox x:Name="PassBox" Padding="10,8" Background="{StaticResource InputBg}" BorderBrush="{StaticResource InputBorder}" BorderThickness="1" FontSize="14" CaretBrush="{StaticResource TextGold}"/>
+                </StackPanel>
+
+                <Button x:Name="LoginBtn" Style="{StaticResource GoldBtn}" Content="ENTRAR" Click="LoginBtn_Click" Height="44" FontSize="15"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Server Config (read-only display) -->
+        <Border Grid.Row="3" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderGold}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,16" Visibility="{Binding ElementName=ConfigPanel, Path=Visibility}">
+            <StackPanel x:Name="ConfigPanel" Visibility="Collapsed">
+                <TextBlock Text="CONFIGURAÇÃO DO SERVIDOR" FontSize="13" FontWeight="Bold" Foreground="{StaticResource TextGold}" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="GameServer: " Foreground="{StaticResource TextDim}"/>
+                    <TextBlock x:Name="ServerInfoText" Text="127.0.0.1:15103" Foreground="{StaticResource TextLight}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,0">
+                    <TextBlock Text="Seu NetID: " Foreground="{StaticResource TextDim}"/>
+                    <TextBlock x:Name="MyNetIdText" Text="—" Foreground="{StaticResource TextGold}" FontWeight="Bold"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,0">
+                    <TextBlock Text="Nome: " Foreground="{StaticResource TextDim}"/>
+                    <TextBlock x:Name="MyNameText" Text="—" Foreground="{StaticResource TextGold}" FontWeight="Bold"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Progress/Error -->
+        <Border Grid.Row="4" x:Name="MsgBorder" Visibility="Collapsed" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderGold}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,16">
+            <TextBlock x:Name="MsgText" Text="" FontSize="13" Foreground="{StaticResource TextLight}" TextWrapping="Wrap" HorizontalAlignment="Center"/>
+        </Border>
+
+        <!-- Spacer -->
+        <Grid Grid.Row="5"/>
+
+        <!-- Play Button -->
+        <Button x:Name="PlayBtn" Grid.Row="6" Style="{StaticResource GoldBtn}" Content="▶ JOGAR" Click="PlayBtn_Click" Height="50" FontSize="16" FontWeight="Bold" IsEnabled="False" Visibility="Collapsed"/>
+
+        <!-- Footer -->
+        <TextBlock Grid.Row="6" Text="Warspear Online 13.7.2 • Launcher v1.0" FontSize="11" Foreground="{StaticResource TextDim}" HorizontalAlignment="Center" Margin="0,16,0,0"/>
+
+    </Grid>
+</Window>

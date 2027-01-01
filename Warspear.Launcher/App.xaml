@@ -4,17 +4,51 @@
              StartupUri="MainWindow.xaml">
     <Application.Resources>
         <ResourceDictionary>
+            <!-- Colors -->
             <SolidColorBrush x:Key="BgDark" Color="#1a0d08"/>
             <SolidColorBrush x:Key="BgCard" Color="#2a1810"/>
             <SolidColorBrush x:Key="BorderGold" Color="#8a6d3a"/>
             <SolidColorBrush x:Key="TextGold" Color="#e8c97a"/>
             <SolidColorBrush x:Key="TextLight" Color="#f5e8d0"/>
             <SolidColorBrush x:Key="TextDim" Color="#a89478"/>
-            <SolidColorBrush x:Key="BtnGold" Color="#d4a843"/>
-            <SolidColorBrush x:Key="BtnGoldHover" Color="#e8c06a"/>
-            <SolidColorBrush x:Key="BtnGreen" Color="#4a8a4a"/>
+            <SolidColorBrush x:Key="BtnGoldColor" Color="#d4a843"/>
+            <SolidColorBrush x:Key="BtnGoldHoverColor" Color="#e8c06a"/>
+            <SolidColorBrush x:Key="BtnGreenColor" Color="#4a8a4a"/>
             <SolidColorBrush x:Key="InputBg" Color="#22160f"/>
             <SolidColorBrush x:Key="InputBorder" Color="#5a4737"/>
+            <SolidColorBrush x:Key="LogRedColor" Color="#e86e6e"/>
+
+            <!-- Gold Button Style -->
+            <Style x:Key="GoldBtn" TargetType="Button">
+                <Setter Property="Background" Value="{StaticResource BtnGoldColor}"/>
+                <Setter Property="Foreground" Value="#1a0d08"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Padding" Value="16,8"/>
+                <Setter Property="Margin" Value="4"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="BorderBrush" Value="{StaticResource BorderGold}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="4"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="{StaticResource BtnGoldHoverColor}"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value="0.5"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

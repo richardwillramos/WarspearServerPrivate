@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Warspear.ServerGUI", "Warsp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Warspear.Mocks", "Warspear.Mocks\Warspear.Mocks.csproj", "{1F1F0DF0-E145-4129-8882-A98E1C87746B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Warspear.Launcher", "Warspear.Launcher\Warspear.Launcher.csproj", "{8AEFB876-547E-4798-BE5D-FF97308FA230}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -83,6 +85,18 @@ Global
 		{1F1F0DF0-E145-4129-8882-A98E1C87746B}.Release|x64.Build.0 = Release|Any CPU
 		{1F1F0DF0-E145-4129-8882-A98E1C87746B}.Release|x86.ActiveCfg = Release|Any CPU
 		{1F1F0DF0-E145-4129-8882-A98E1C87746B}.Release|x86.Build.0 = Release|Any CPU
+		{8AEFB876-547E-4798-BE5D-FF97308FA230}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8AEFB876-547E-4798-BE5D-FF97308FA230}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8AEFB876-547E-4798-BE5D-FF97308FA230}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{8AEFB876-547E-4798-BE5D-FF97308FA230}.Debug|x64.Build.0 = Debug|Any CPU
+		{8AEFB876-547E-4798-BE5D-FF97308FA230}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{8AEFB876-547E-4798-BE5D-FF97308FA230}.Debug|x86.Build.0 = Debug|Any CPU
+		{8AEFB876-547E-4798-BE5D-FF97308FA230}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8AEFB876-547E-4798-BE5D-FF97308FA230}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8AEFB876-547E-4798-BE5D-FF97308FA230}.Release|x64.ActiveCfg = Release|Any CPU
+		{8AEFB876-547E-4798-BE5D-FF97308FA230}.Release|x64.Build.0 = Release|Any CPU
+		{8AEFB876-547E-4798-BE5D-FF97308FA230}.Release|x86.ActiveCfg = Release|Any CPU
+		{8AEFB876-547E-4798-BE5D-FF97308FA230}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

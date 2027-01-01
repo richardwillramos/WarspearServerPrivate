@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Warspear.DBServer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b5df219c01899e36ffee638f6b9899b14d069aa8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ff4dba7d3eae1f5d4db330b4e359a28d9bdf8150")]
 [assembly: System.Reflection.AssemblyProductAttribute("Warspear.DBServer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Warspear.DBServer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

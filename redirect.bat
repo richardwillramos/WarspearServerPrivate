@@ -14,7 +14,7 @@ REM       1 = ativar redirect | 2 = desativar | 0 = sair
 REM ============================================================
 setlocal EnableExtensions
 
-set "OFFICIAL_IP=152.233.19.169"
+set "OFFICIAL_IP=79.127.137.247"
 set "OFFICIAL_PORT=15103"
 set "LOCAL_IP=127.0.0.1"
 set "LB_IFACE=LB"
