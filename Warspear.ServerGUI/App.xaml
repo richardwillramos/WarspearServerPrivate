@@ -12,7 +12,9 @@
             <SolidColorBrush x:Key="TextDim" Color="#a89478"/>
             <SolidColorBrush x:Key="BtnGold" Color="#d4a843"/>
             <SolidColorBrush x:Key="BtnGoldHover" Color="#e8c06a"/>
+            <SolidColorBrush x:Key="BtnGoldColor" Color="#d4a843"/>
             <SolidColorBrush x:Key="BtnRed" Color="#8a3a3a"/>
+            <SolidColorBrush x:Key="BtnGreenColor" Color="#4a8a4a"/>
             <SolidColorBrush x:Key="LogGreen" Color="#6ec66e"/>
             <SolidColorBrush x:Key="LogYellow" Color="#e8c97a"/>
             <SolidColorBrush x:Key="LogRed" Color="#e86e6e"/>

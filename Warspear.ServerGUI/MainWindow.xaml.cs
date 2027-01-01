@@ -28,6 +28,10 @@ public partial class MainWindow : Window
         Log("System", "Warspear Server Manager iniciado");
         Log("System", "MySQL: ws_genesis (accounts) + warspear (characters)");
         Log("System", "Portas: GameServer=15103, Master=15104/15129, Auth=9444, Mux=9443, Config=8443");
+        
+        // Auto-start all services
+        await Task.Delay(1000);
+        StartAll();
     }
 
     private void MainWindow_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
@@ -192,5 +196,26 @@ public partial class MainWindow : Window
     {
         LogText.Inlines.Clear();
         _logs.Clear();
+    }
+
+    private void BtnCopyLog_Click(object sender, RoutedEventArgs e)
+    {
+        var fullLog = string.Join(Environment.NewLine, _logs.Select(l => $"[{l.time:HH:mm:ss}] [{l.source}] {l.message}"));
+        Clipboard.SetText(fullLog);
+        
+        // Feedback visual
+        var btn = (Button)sender;
+        var originalContent = btn.Content;
+        btn.Content = "✓ COPIADO!";
+        btn.Background = (SolidColorBrush)FindResource("BtnGreenColor");
+        
+        var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(1.5) };
+        timer.Tick += (s, e) =>
+        {
+            btn.Content = originalContent;
+            btn.Background = (SolidColorBrush)FindResource("BtnGoldColor");
+            timer.Stop();
+        };
+        timer.Start();
     }
 }

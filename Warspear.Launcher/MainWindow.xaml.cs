@@ -12,9 +12,9 @@ namespace Warspear.Launcher;
 public partial class MainWindow : Window
 {
     private readonly HttpClient _http = new() { Timeout = TimeSpan.FromSeconds(10) };
-    private const string ApiUrl = "http://localhost/wsgenesis/api_login.php";
+    private const string ApiUrl = "http://localhost:9444/api_login"; // MockAuth HTTP endpoint
     private const string ClientExe = @"F:\WS\warspear.exe"; // Ajuste se necessário
-    private const string ConfigUrl = "http://localhost:8443/ws_config.xml";
+    private const string ConfigUrl = "http://localhost:8443/ws_config_3.ini";
 
     public MainWindow()
     {
@@ -95,6 +95,7 @@ public partial class MainWindow : Window
         LoginBtn.IsEnabled = false;
         LoginBtn.Content = "AUTENTICANDO...";
         ShowMessage("", false);
+        LogDebug($"Login iniciado: email={email}");
 
         try
         {
@@ -104,8 +105,13 @@ public partial class MainWindow : Window
                 new KeyValuePair<string, string>("password", pass)
             });
 
+            LogDebug($"POST {ApiUrl}...");
             var resp = await _http.PostAsync(ApiUrl, form);
+            LogDebug($"Response status: {resp.StatusCode}");
+
             var json = await resp.Content.ReadAsStringAsync();
+            LogDebug($"Response body: {json}");
+
             var doc = JsonDocument.Parse(json);
 
             bool ok = doc.RootElement.GetProperty("ok").GetBoolean();
@@ -120,18 +126,47 @@ public partial class MainWindow : Window
             uint netid = (uint)doc.RootElement.GetProperty("netid").GetInt32();
             string name = doc.RootElement.GetProperty("name").GetString() ?? "";
 
+            LogDebug($"Login OK: netid={netid}, name={name}");
+
             // Atualiza config do client
             await UpdateClientConfigAsync(netid, name);
 
-            MyNetIdText.Text = netid.ToString();
-            MyNameText.Text = name;
-            ServerInfoText.Text = "127.0.0.1:15103";
-            ConfigPanel.Visibility = Visibility.Visible;
+            await Dispatcher.InvokeAsync(() =>
+            {
+                MyNetIdText.Text = netid.ToString();
+                MyNameText.Text = name;
+                ServerInfoText.Text = "127.0.0.1:15103";
+                ConfigPanel.Visibility = Visibility.Visible;
 
-            PlayBtn.Visibility = Visibility.Visible;
-            PlayBtn.IsEnabled = true;
-            LoginBtn.Content = "✓ LOGADO";
-            LoginBtn.Background = (SolidColorBrush)FindResource("BtnGreen");
+                PlayBtn.Visibility = Visibility.Visible;
+                PlayBtn.IsEnabled = true;
+                LoginBtn.Content = "✓ LOGADO";
+                LoginBtn.Background = GetBrush("BtnGreenColor", Brushes.Green);
+            });
+            
+            // Auto-launch client after successful login
+            await Dispatcher.InvokeAsync(async () =>
+            {
+                await Task.Delay(500); // Brief delay to ensure config is written
+                if (File.Exists(ClientExe))
+                {
+                    try
+                    {
+                        var psi = new ProcessStartInfo
+                        {
+                            FileName = ClientExe,
+                            WorkingDirectory = Path.GetDirectoryName(ClientExe),
+                            UseShellExecute = true
+                        };
+                        Process.Start(psi);
+                        LogDebug("Client auto-launched after login");
+                    }
+                    catch (Exception ex)
+                    {
+                        LogDebug($"Auto-launch failed: {ex.Message}");
+                    }
+                }
+            });
             
             ShowMessage($"Login OK! NetID: {netid} | Nome: {name}", true);
         }
@@ -149,8 +184,11 @@ public partial class MainWindow : Window
         }
         finally
         {
-            if (LoginBtn.Content.ToString() != "✓ LOGADO")
-                LoginBtn.IsEnabled = true;
+            await Dispatcher.InvokeAsync(() =>
+            {
+                if (LoginBtn.Content.ToString() != "✓ LOGADO")
+                    LoginBtn.IsEnabled = true;
+            });
         }
     }
 
@@ -158,28 +196,67 @@ public partial class MainWindow : Window
     {
         try
         {
-            // Tenta baixar o ws_config.xml do mock config
-            string xml = await _http.GetStringAsync(ConfigUrl);
+            // Log to file for debugging
+            File.AppendAllText("launcher_debug.log", $"[{DateTime.Now:HH:mm:ss}] UpdateClientConfigAsync called: netid={netid}, name={name}\n");
             
-            // Atualiza o netid no XML
-            xml = System.Text.RegularExpressions.Regex.Replace(
-                xml, @"<netid>\d+</netid>", $"<netid>{netid}</netid>");
+            // Generate config locally instead of fetching from server
+            string xml = $@"<?xml version=""1.0"" encoding=""utf-8""?>
+<config>
+    <server name=""Warspear Local"" ip=""127.0.0.1"" port=""15103"" />
+    <master ip=""127.0.0.1"" port=""15104"" />
+    <master-prot ip=""127.0.0.1"" port=""15129"" />
+    <auth ip=""127.0.0.1"" port=""9444"" />
+    <cdn url=""http://127.0.0.1:8040/ws_admin/cdn/"" />
+    <netid>{netid}</netid>
+</config>";
             
-            // Salva onde o client espera (ajuste conforme necessidade)
-            // Opção 1: Arquivo local
-            string configPath = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                "WarspearOnline", "ws_config.xml");
+            // Salva em MÚLTIPLOS locais onde o client pode ler
+            var paths = new List<string>
+            {
+                // AppData
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "WarspearOnline", "ws_config.xml"),
+                // Game directory
+                Path.Combine(Path.GetDirectoryName(ClientExe) ?? "", "ws_config.xml"),
+                // LocalAppData
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "WarspearOnline", "ws_config.xml"),
+            };
             
-            Directory.CreateDirectory(Path.GetDirectoryName(configPath)!);
-            await File.WriteAllTextAsync(configPath, xml);
+            foreach (var configPath in paths)
+            {
+                try
+                {
+                    File.AppendAllText("launcher_debug.log", $"[{DateTime.Now:HH:mm:ss}] Tentando salvar em: {configPath}\n");
+                    Directory.CreateDirectory(Path.GetDirectoryName(configPath)!);
+                    await File.WriteAllTextAsync(configPath, xml);
+                    File.AppendAllText("launcher_debug.log", $"[{DateTime.Now:HH:mm:ss}] Config salvo em: {configPath}\n");
+                    LogDebug($"Config salvo em: {configPath}");
+                    
+                    // Verifica se foi escrito corretamente
+                    var written = await File.ReadAllTextAsync(configPath);
+                    if (written.Contains($"<netid>{netid}</netid>"))
+                        LogDebug($"VERIFICADO: {configPath} contém netid={netid}");
+                    else
+                        LogDebug($"ERRO: {configPath} NÃO contém netid={netid}!");
+                }
+                catch (Exception ex)
+                {
+                    File.AppendAllText("launcher_debug.log", $"[{DateTime.Now:HH:mm:ss}] Erro salvando em {configPath}: {ex}\n");
+                    LogDebug($"Erro salvando em {configPath}: {ex.Message}");
+                }
+            }
             
-            // Opção 2: Registry (muitos clients leem daqui)
+            // Registry (muitos clients leem daqui)
             Microsoft.Win32.Registry.CurrentUser.CreateSubKey(@"Software\WarspearOnline")
                 ?.SetValue("netid", netid);
+            Microsoft.Win32.Registry.CurrentUser.CreateSubKey(@"Software\WarspearOnline")
+                ?.SetValue("username", name);
+            
+            LogDebug($"Registry atualizado: netid={netid}, username={name}");
         }
-        catch
+        catch (Exception ex)
         {
+            File.AppendAllText("launcher_debug.log", $"[{DateTime.Now:HH:mm:ss}] ERRO UpdateClientConfigAsync: {ex}\n");
+            LogDebug($"Erro atualizando config: {ex.Message}");
             // Fallback: apenas registry
             Microsoft.Win32.Registry.CurrentUser.CreateSubKey(@"Software\WarspearOnline")
                 ?.SetValue("netid", netid);
@@ -213,8 +290,41 @@ public partial class MainWindow : Window
 
     private void ShowMessage(string msg, bool success)
     {
-        MsgText.Text = msg;
-        MsgText.Foreground = success ? (SolidColorBrush)FindResource("BtnGreen") : (SolidColorBrush)FindResource("LogRed");
-        MsgBorder.Visibility = Visibility.Visible;
+        Dispatcher.Invoke(() =>
+        {
+            try
+            {
+                MsgText.Text = msg;
+                var greenBrush = (SolidColorBrush)FindResource("BtnGreenColor");
+                var redBrush = (SolidColorBrush)FindResource("LogRedColor");
+                MsgText.Foreground = success ? greenBrush : redBrush;
+                MsgBorder.Visibility = Visibility.Visible;
+            }
+            catch
+            {
+                MsgText.Text = msg;
+                MsgText.Foreground = success ? Brushes.LimeGreen : Brushes.Red;
+                MsgBorder.Visibility = Visibility.Visible;
+            }
+        });
+    }
+
+    // Helper seguro para recursos
+    private SolidColorBrush GetBrush(string key, SolidColorBrush fallback)
+    {
+        try { return (SolidColorBrush)FindResource(key); }
+        catch { return fallback; }
+    }
+
+    private void LogDebug(string msg)
+    {
+        var entry = $"[DEBUG {DateTime.Now:HH:mm:ss.fff}] {msg}";
+        System.Diagnostics.Debug.WriteLine(entry);
+        Dispatcher.Invoke(() =>
+        {
+            MsgText.Text = entry;
+            MsgText.Foreground = Brushes.Cyan;
+            MsgBorder.Visibility = Visibility.Visible;
+        });
     }
 }

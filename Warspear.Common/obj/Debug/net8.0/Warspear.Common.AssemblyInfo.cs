@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Warspear.Common")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ff4dba7d3eae1f5d4db330b4e359a28d9bdf8150")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+de0a268c387f82909300d9323bd5acccecc10ace")]
 [assembly: System.Reflection.AssemblyProductAttribute("Warspear.Common")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Warspear.Common")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
