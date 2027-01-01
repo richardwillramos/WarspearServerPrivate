@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "F:\\WS\\WarspearServer\\Warspear.DBServer\\Warspear.DBServer.csproj": {}
+    "F:\\WS\\WarspearServerPrivate\\Warspear.DBServer\\Warspear.DBServer.csproj": {}
   },
   "projects": {
-    "F:\\WS\\WarspearServer\\Warspear.Common\\Warspear.Common.csproj": {
+    "F:\\WS\\WarspearServerPrivate\\Warspear.Common\\Warspear.Common.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "F:\\WS\\WarspearServer\\Warspear.Common\\Warspear.Common.csproj",
+        "projectUniqueName": "F:\\WS\\WarspearServerPrivate\\Warspear.Common\\Warspear.Common.csproj",
         "projectName": "Warspear.Common",
-        "projectPath": "F:\\WS\\WarspearServer\\Warspear.Common\\Warspear.Common.csproj",
+        "projectPath": "F:\\WS\\WarspearServerPrivate\\Warspear.Common\\Warspear.Common.csproj",
         "packagesPath": "C:\\Users\\Developer\\.nuget\\packages\\",
-        "outputPath": "F:\\WS\\WarspearServer\\Warspear.Common\\obj\\",
+        "outputPath": "F:\\WS\\WarspearServerPrivate\\Warspear.Common\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Developer\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -48,6 +48,10 @@
           "framework": "net8.0",
           "targetAlias": "net8.0",
           "dependencies": {
+            "K4os.Compression.LZ4": {
+              "target": "Package",
+              "version": "[1.3.10, )"
+            },
             "MySqlConnector": {
               "target": "Package",
               "version": "[2.3.7, )"
@@ -73,14 +77,14 @@
         }
       }
     },
-    "F:\\WS\\WarspearServer\\Warspear.DBServer\\Warspear.DBServer.csproj": {
+    "F:\\WS\\WarspearServerPrivate\\Warspear.DBServer\\Warspear.DBServer.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "F:\\WS\\WarspearServer\\Warspear.DBServer\\Warspear.DBServer.csproj",
+        "projectUniqueName": "F:\\WS\\WarspearServerPrivate\\Warspear.DBServer\\Warspear.DBServer.csproj",
         "projectName": "Warspear.DBServer",
-        "projectPath": "F:\\WS\\WarspearServer\\Warspear.DBServer\\Warspear.DBServer.csproj",
+        "projectPath": "F:\\WS\\WarspearServerPrivate\\Warspear.DBServer\\Warspear.DBServer.csproj",
         "packagesPath": "C:\\Users\\Developer\\.nuget\\packages\\",
-        "outputPath": "F:\\WS\\WarspearServer\\Warspear.DBServer\\obj\\",
+        "outputPath": "F:\\WS\\WarspearServerPrivate\\Warspear.DBServer\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Developer\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -98,8 +102,8 @@
             "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
-              "F:\\WS\\WarspearServer\\Warspear.Common\\Warspear.Common.csproj": {
-                "projectPath": "F:\\WS\\WarspearServer\\Warspear.Common\\Warspear.Common.csproj"
+              "F:\\WS\\WarspearServerPrivate\\Warspear.Common\\Warspear.Common.csproj": {
+                "projectPath": "F:\\WS\\WarspearServerPrivate\\Warspear.Common\\Warspear.Common.csproj"
               }
             }
           }

@@ -11,6 +11,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Warspear.Common\Warspear.Common.csproj" />
     <ProjectReference Include="..\Warspear.GameServer\Warspear.GameServer.csproj" />
+    <ProjectReference Include="..\Warspear.Mocks\Warspear.Mocks.csproj" />
   </ItemGroup>
 
 </Project>

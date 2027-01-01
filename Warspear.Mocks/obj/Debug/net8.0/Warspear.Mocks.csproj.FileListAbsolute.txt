@@ -1,0 +1,16 @@
+F:\WS\WarspearServerPrivate\Warspear.Mocks\obj\Debug\net8.0\Warspear.Mocks.csproj.AssemblyReference.cache
+F:\WS\WarspearServerPrivate\Warspear.Mocks\obj\Debug\net8.0\Warspear.Mocks.GeneratedMSBuildEditorConfig.editorconfig
+F:\WS\WarspearServerPrivate\Warspear.Mocks\obj\Debug\net8.0\Warspear.Mocks.AssemblyInfoInputs.cache
+F:\WS\WarspearServerPrivate\Warspear.Mocks\obj\Debug\net8.0\Warspear.Mocks.AssemblyInfo.cs
+F:\WS\WarspearServerPrivate\Warspear.Mocks\obj\Debug\net8.0\Warspear.Mocks.csproj.CoreCompileInputs.cache
+F:\WS\WarspearServerPrivate\Warspear.Mocks\obj\Debug\net8.0\Warspear.Mocks.sourcelink.json
+F:\WS\WarspearServerPrivate\Warspear.Mocks\bin\Debug\net8.0\Warspear.Mocks.deps.json
+F:\WS\WarspearServerPrivate\Warspear.Mocks\bin\Debug\net8.0\Warspear.Mocks.dll
+F:\WS\WarspearServerPrivate\Warspear.Mocks\bin\Debug\net8.0\Warspear.Mocks.pdb
+F:\WS\WarspearServerPrivate\Warspear.Mocks\bin\Debug\net8.0\Warspear.Common.dll
+F:\WS\WarspearServerPrivate\Warspear.Mocks\bin\Debug\net8.0\Warspear.Common.pdb
+F:\WS\WarspearServerPrivate\Warspear.Mocks\obj\Debug\net8.0\Warspear.62F0EFBA.Up2Date
+F:\WS\WarspearServerPrivate\Warspear.Mocks\obj\Debug\net8.0\Warspear.Mocks.dll
+F:\WS\WarspearServerPrivate\Warspear.Mocks\obj\Debug\net8.0\refint\Warspear.Mocks.dll
+F:\WS\WarspearServerPrivate\Warspear.Mocks\obj\Debug\net8.0\Warspear.Mocks.pdb
+F:\WS\WarspearServerPrivate\Warspear.Mocks\obj\Debug\net8.0\ref\Warspear.Mocks.dll

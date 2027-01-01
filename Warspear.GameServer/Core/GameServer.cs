@@ -85,6 +85,7 @@ public sealed class GameServer
 
     public int Port { get; }
     public GameWorld World { get; } = new();
+    public int PlayerCount => _connections.Count;
     public event Action<string>? OnLog;
 
     // Spawn do heroi extraido do id=7 do bootstrap (template)
@@ -343,23 +344,43 @@ public sealed class GameServer
 
     private async Task EnterWorldAsync(ConnectionContext conn)
     {
-        // 1. Lookup account_id from master (session store) by IP
-        string ip = conn.RemoteEndPoint is IPEndPoint ep ? ep.Address.ToString() : conn.Peer;
-        uint? accountId = SessionStore.LookupAccount(ip);
+        // 1. Busca o character pelo netid (já veio no IDENT)
+        var ch = await AccountStore.GetCharacterByNetIdAsync(conn.Identity);
 
-        // 2. Ensure account exists (creates if new); if we have account_id, use it
+        uint? accountId = ch?.AccountId;
+
+        // 2. Se não tem character, tenta derivar account_id do netid (ws_genesis: netid = 7000000 + account_id)
+        if (!accountId.HasValue && conn.Identity >= 7000000)
+        {
+            accountId = conn.Identity - 7000000;
+        }
+
+        // 3. Se ainda não tem, cai no session store (fluxo master login → id=53)
+        if (!accountId.HasValue)
+        {
+            string ip = conn.RemoteEndPoint is IPEndPoint ep ? ep.Address.ToString() : conn.Peer;
+            accountId = SessionStore.LookupAccount(ip);
+        }
+
+        // 4. Ensure account exists
         var acct = accountId.HasValue
             ? await AccountStore.EnsureAccountAsync(accountId.Value, conn.Name)
             : await AccountStore.EnsureAccountAsync(conn.Identity, conn.Name);
         conn.Name = acct.Username;
 
-        // 3. Link character to account_id (if character was created via id=9 before master login)
-        if (accountId.HasValue)
+        // 5. Link character to account_id if we derived it
+        if (accountId.HasValue && ch == null)
         {
             await AccountStore.SetAccountIdForNetIdAsync(conn.Identity, accountId.Value);
         }
 
-        var ch = await AccountStore.GetCharacterByNetIdAsync(conn.Identity);
+        // 6. Se não tinha character, busca de novo
+        if (ch == null)
+            ch = await AccountStore.GetCharacterByNetIdAsync(conn.Identity);
+
+        // IMPORTANTE: usar o nome do CHARACTER (do id=9), não o da conta
+        if (ch != null)
+            conn.Name = ch.Name;
         // IMPORTANTE: usar o nome do CHARACTER (do id=9), não o da conta
         if (ch != null)
             conn.Name = ch.Name;
