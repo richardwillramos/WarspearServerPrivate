@@ -19,8 +19,8 @@ namespace Warspear.Common.Database;
 /// </summary>
 public static class SessionStore
 {
-    private static readonly string Path =
-        Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "session_accounts.json");
+    private static readonly string FilePath =
+        System.IO.Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "session_accounts.json");
 
     private static readonly JsonSerializerOptions Opts = new()
     {
@@ -36,9 +36,9 @@ public static class SessionStore
 
         try
         {
-            if (File.Exists(Path))
+            if (File.Exists(FilePath))
             {
-                var json = File.ReadAllText(Path);
+                var json = File.ReadAllText(FilePath);
                 _cache = JsonSerializer.Deserialize<Dictionary<string, SessionRecord>>(json, Opts)
                        ?? new Dictionary<string, SessionRecord>();
             }
@@ -56,7 +56,7 @@ public static class SessionStore
 
     private static void Save(Dictionary<string, SessionRecord> dict)
     {
-        File.WriteAllText(Path, JsonSerializer.Serialize(dict, Opts));
+        File.WriteAllText(FilePath, JsonSerializer.Serialize(dict, Opts));
     }
 
     /// <summary>Registra login (chamado pelo mock_master no id=53).</summary>

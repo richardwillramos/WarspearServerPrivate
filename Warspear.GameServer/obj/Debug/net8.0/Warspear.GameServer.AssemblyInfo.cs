@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Warspear.GameServer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a12990a691c729eaf636c07dbf8e98778a5e8b83")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4881c74952d40b9cc2a557189a015a36ae347a48")]
 [assembly: System.Reflection.AssemblyProductAttribute("Warspear.GameServer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Warspear.GameServer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

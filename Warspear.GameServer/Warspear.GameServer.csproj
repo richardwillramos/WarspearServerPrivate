@@ -9,6 +9,13 @@
     <ProjectReference Include="..\Warspear.Common\Warspear.Common.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Remove="Core\GameConnection.cs" />
+    <Compile Remove="Core\GameLoop.cs" />
+    <Compile Remove="Core\NPCGenerator.cs" />
+    <Compile Remove="Handlers\*.cs" />
+    <Compile Remove="Data\*.txt" />
+  </ItemGroup>
+  <ItemGroup>
     <None Update="Data\*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

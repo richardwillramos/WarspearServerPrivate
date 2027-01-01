@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "Y0vIsvTaZWs=",
+  "dgSpecHash": "zW7eMn33jwM=",
   "success": true,
-  "projectFilePath": "F:\\WS\\WarspearServer\\Warspear.GameServer\\Warspear.GameServer.csproj",
+  "projectFilePath": "F:\\WS\\WarspearServerPrivate\\Warspear.GameServer\\Warspear.GameServer.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\Developer\\.nuget\\packages\\k4os.compression.lz4\\1.3.10\\k4os.compression.lz4.1.3.10.nupkg.sha512",
     "C:\\Users\\Developer\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\7.0.1\\microsoft.extensions.logging.abstractions.7.0.1.nupkg.sha512",
     "C:\\Users\\Developer\\.nuget\\packages\\mysqlconnector\\2.3.7\\mysqlconnector.2.3.7.nupkg.sha512"
   ],

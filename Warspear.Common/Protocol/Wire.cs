@@ -60,6 +60,12 @@ public static class Wire
 
     public static byte[] WriteVarint(int v) => WriteVarint((uint)v);
 
+    /// <summary>Escreve um u16 little-endian em 2 bytes.</summary>
+    public static byte[] GetBytesUInt16(ushort v)
+    {
+        return new byte[] { (byte)(v & 0xFF), (byte)((v >> 8) & 0xFF) };
+    }
+
     // ------------------------------------------------------------------
     // LZ4 block (sem frame header — FUN_00556d90 no cliente)
     // ------------------------------------------------------------------

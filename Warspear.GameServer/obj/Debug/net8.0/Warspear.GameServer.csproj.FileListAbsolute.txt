@@ -53,3 +53,12 @@ F:\WS\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.so
 F:\WS\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.03C8F48B.Up2Date
 F:\WS\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.genruntimeconfig.cache
 F:\WS\WarspearServer\Warspear.GameServer\obj\Debug\net8.0\ref\Warspear.GameServer.dll
+F:\WS\WarspearServerPrivate\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.csproj.AssemblyReference.cache
+F:\WS\WarspearServerPrivate\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.GeneratedMSBuildEditorConfig.editorconfig
+F:\WS\WarspearServerPrivate\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.AssemblyInfoInputs.cache
+F:\WS\WarspearServerPrivate\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.AssemblyInfo.cs
+F:\WS\WarspearServerPrivate\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.csproj.CoreCompileInputs.cache
+F:\WS\WarspearServerPrivate\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.sourcelink.json
+F:\WS\WarspearServerPrivate\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.dll
+F:\WS\WarspearServerPrivate\Warspear.GameServer\obj\Debug\net8.0\refint\Warspear.GameServer.dll
+F:\WS\WarspearServerPrivate\Warspear.GameServer\obj\Debug\net8.0\Warspear.GameServer.pdb
