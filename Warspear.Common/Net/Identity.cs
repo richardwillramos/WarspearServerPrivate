@@ -185,7 +185,11 @@ public static class Identity
         return n > 0 ? outBuf : payload;
     }
 
-    private static byte[] FixTalentFrames(byte[] stream)
+    /// <summary>
+    /// Percorre os frames (recursivo nos blobs id=492) e corrige o id=401.
+    /// Devolve o proprio `stream` quando nada muda.
+    /// </summary>
+    public static byte[] FixTalentFrames(byte[] stream)
     {
         var outBuf = new List<byte>();
         bool changed = false;
